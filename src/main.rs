@@ -22,7 +22,7 @@ fn main() {
         ball1.x_vel += 1;
         ball1.x += ball1.x_vel;
         ball1.y += ball1.y_vel;
-        let mut frame = vec![vec![','; 20]; 20];
+        let mut frame = vec![vec!['.'; 20]; 20];
         if ball1.x > 100 {
             ball1.x_vel *= -1;
             ball1.x = 100;
@@ -35,7 +35,7 @@ fn main() {
             ball1.y_vel *= -1;
             ball1.y = 100;
         }
-        frame[((ball1.x / 5) - 1) as usize][((ball1.y / 5) - 1) as usize] = '0';
+        frame[((ball1.x / 5) - 1) as usize][((ball1.y / 5) - 1) as usize] = 'O';
         for x in frame {
             println!("{:?}", x);
         }
