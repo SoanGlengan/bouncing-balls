@@ -10,10 +10,10 @@ struct Ball {
 
 fn main() {
     let mut ball1 = Ball {
-        x: 1,
+        x: 10,
         y: 50,
         x_vel: 0,
-        y_vel: 0,
+        y_vel: 5,
     };
     let sleep = time::Duration::from_millis(66);
     loop {
@@ -22,10 +22,22 @@ fn main() {
         ball1.x_vel += 1;
         ball1.x += ball1.x_vel;
         ball1.y += ball1.y_vel;
-        let mut frame = vec![vec![','; 10]; 10];
-        frame[(ball1.x / 10) as usize][((ball1.y / 10) - 1) as usize] = '0';
+        let mut frame = vec![vec![','; 20]; 20];
+        if ball1.x > 100 {
+            ball1.x_vel *= -1;
+            ball1.x = 100;
+        }
+        if ball1.y < 10 {
+            ball1.y_vel *= -1;
+            ball1.y = 10;
+        }
+        if ball1.y > 100 {
+            ball1.y_vel *= -1;
+            ball1.y = 100;
+        }
+        frame[((ball1.x / 5) - 1) as usize][((ball1.y / 5) - 1) as usize] = '0';
         for x in frame {
-            println!("{:?}", x)
+            println!("{:?}", x);
         }
     }
 }
