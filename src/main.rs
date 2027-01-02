@@ -19,34 +19,43 @@ fn main() {
     loop {
         println!();
         thread::sleep(sleep);
-        ball1.x_vel += 1.0;
-        ball1.x += ball1.x_vel;
-        ball1.y += ball1.y_vel;
+
         let mut frame = vec![vec!['.'; 25]; 25];
-        if ball1.x < 10.0 {
-            ball1.x_vel *= -0.99;
-            ball1.y_vel *= 0.99;
-            ball1.x = 10.0;
-        }
-        if ball1.x > 100.0 {
-            ball1.x_vel *= -0.99;
-            ball1.y_vel *= 0.99;
-            ball1.x = 100.0;
-        }
-        if ball1.y < 10.0 {
-            ball1.y_vel *= -0.99;
-            ball1.y = 10.0;
-        }
-        if ball1.y > 100.0 {
-            ball1.y_vel *= -0.99;
-            ball1.y = 100.0;
-        }
+        ball1.bounce();
         frame[((ball1.x / 4.0) - 1.0) as usize][((ball1.y / 4.0) - 1.0) as usize] = 'O';
+
         for x in frame {
             for y in x {
                 print!("{y} ");
             }
             println!();
+        }
+    }
+}
+
+impl Ball {
+    fn bounce(&mut self) {
+        self.x_vel += 1.0;
+        self.x += self.x_vel;
+        self.y += self.y_vel;
+
+        if self.x < 10.0 {
+            self.x_vel *= -0.99;
+            self.y_vel *= 0.99;
+            self.x = 10.0;
+        }
+        if self.x > 100.0 {
+            self.x_vel *= -0.99;
+            self.y_vel *= 0.99;
+            self.x = 100.0;
+        }
+        if self.y < 10.0 {
+            self.y_vel *= -0.99;
+            self.y = 10.0;
+        }
+        if self.y > 100.0 {
+            self.y_vel *= -0.99;
+            self.y = 100.0;
         }
     }
 }
