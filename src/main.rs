@@ -37,7 +37,10 @@ fn main() {
         }
         frame[((ball1.x / 5) - 1) as usize][((ball1.y / 5) - 1) as usize] = 'O';
         for x in frame {
-            println!("{:?}", x);
+            for y in x {
+                print!("{y} ");
+            }
+            println!();
         }
     }
 }
